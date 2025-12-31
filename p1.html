@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品明細 - UNIQLO 風格</title>
+    <style>
+        :root {
+            --uq-red: #1b1b1b;
+            --text-main: #1b1b1b;
+            --text-sub: #757575;
+        }
+
+        body {
+            font-family: "Noto Sans TC", sans-serif;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        /* 簡單導覽列 */
+        .header {
+            border-bottom: 1px solid #e5e5e5;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 5%;
+            display: flex;
+            flex-wrap: wrap; /* RWD 關鍵 */
+            gap: 40px;
+        }
+
+        /* 左側圖片區 */
+        .product-visuals {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .product-visuals img {
+            width: 100%;
+            display: block;
+        }
+
+        /* 右側資訊區 */
+        .product-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .product-tag {
+            background: #f4f4f4;
+            display: inline-block;
+            padding: 4px 8px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .product-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .price-box {
+            font-size: 28px;
+            color: var(--uq-red);
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        /* 尺寸選擇按鈕樣式 */
+        .selector-label {
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .size-grid {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .size-btn {
+            border: 1px solid #d1d1d1;
+            padding: 10px 20px;
+            cursor: pointer;
+            background: white;
+        }
+
+        .size-btn:hover {
+            border-color: black;
+        }
+
+        /* 加入購物車按鈕 */
+        .add-to-cart {
+            width: 100%;
+            background: var(--uq-red);
+            color: white;
+            padding: 15px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .add-to-cart:hover {
+            opacity: 0.8;
+        }
+
+        /* 響應式：手機版 */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .product-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div style="font-weight: 900; font-size: 24px;">WYW</div>
+        <a href="home.html" style="text-decoration: none; color: #333;">← 返回首頁</a>
+    </header>
+
+    <main class="container">
+        <section class="product-visuals">
+            <img src="img/IMG_2.jpg" alt="商品圖片">
+        </section>
+
+        <section class="product-info">
+            <span class="product-tag">男女通用</span>
+            <h1 class="product-title">BLUE & BLACK PANELED DENIM JACKET</h1>
+            <p style="color: var(--text-sub); font-size: 14px;">商品編號：465451</p>
+
+            <div class="price-box">NT$1,290</div>
+
+            <div class="selection-area">
+                <span class="selector-label">選擇尺寸</span>
+                <div class="size-grid">
+                    <button class="size-btn">S</button>
+                    <button class="size-btn">M</button>
+                    <button class="size-btn">L</button>
+                    <button class="size-btn">XL</button>
+                </div>
+
+                <button class="add-to-cart">放入購物車</button>
+            </div>
+
+            <div style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
+                <h3>商品說明</h3>
+                <p style="font-size: 14px; line-height: 1.8; color: #444;">
+                    blue cotton logo print to the rear contrasting panel detail drawstring hood front button fastening two chest flap pockets two side welt pockets long sleeves
+                </p>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

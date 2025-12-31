@@ -1,0 +1,145 @@
+/* 通用設定 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Helvetica', sans-serif; line-height: 1.6; }
+img { width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* 導覽列 */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: #fff;
+}
+.nav-links .btn-outline {
+    border: 1px solid #333;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-right: 10px;
+}
+.logo { font-size: 28px; font-weight: 900; letter-spacing: 2px; }
+.nav-icons i { margin-left: 15px; cursor: pointer; font-size: 18px; }
+
+/* Hero Banner */
+.hero { position: relative; width: 100%; margin-bottom: 50px; }
+.shop-now {
+    position: absolute;
+    bottom: 10%;
+    left: 10%;
+    background: #1a1a1a;
+    color: #fff;
+    padding: 10px 30px;
+    border: none;
+    cursor: pointer;
+    font-style: italic;
+}
+
+/* 佈局容器 */
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 5%;
+}
+
+.vertical-title {
+    font-size: 2.5rem;
+    font-style: italic;
+    line-height: 1;
+    margin-bottom: 30px;
+}
+
+/* New Arrivals (RWD Grid) */
+.new-arrivals-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+.arrival-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* 讓連結區塊具備按鈕的動態感 */
+.img-button-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: #000;
+    transition: all 0.3s ease;
+    overflow: hidden; /* 防止圖片放大超出邊界 */
+}
+
+.image-wrapper {
+    overflow: hidden;
+    position: relative;
+    background-color: #f4f4f4;
+}
+
+/* 圖片滑過時微放大的動畫 */
+.img-button-card:hover img {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+.img-button-card img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.card-info .name {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-style: italic;
+    letter-spacing: 0.5px;
+}
+
+/* 響應式：手機版讓圖片更大更好點擊 */
+@media (max-width: 768px) {
+    .arrival-grid {
+        grid-template-columns: 1fr; /* 手機版改為單欄，圖片變大 */
+        gap: 40px;
+    }
+    
+    .vertical-title {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+}
+
+/* Limited Collections 區塊 */
+.limited-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+}
+.limited-text { max-width: 400px; text-align: right; }
+.limited-text h3 { font-weight: 900; margin-bottom: 15px; }
+
+.limited-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.product-item p { font-size: 0.8rem; margin: 10px 0 5px; }
+.product-item span { font-weight: bold; }
+
+/* --- RWD 響應式調整 --- */
+@media (max-width: 992px) {
+    .limited-grid { grid-template-columns: repeat(2, 1fr); }
+    .limited-header { flex-direction: column; text-align: left; }
+    .limited-text { text-align: left; margin-top: 20px; }
+}
+
+@media (max-width: 768px) {
+    .arrival-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; } /* 手機版隱藏部分文字導航 */
+    .vertical-title { font-size: 2rem; }
+}
